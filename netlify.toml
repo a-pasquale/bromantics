@@ -29,6 +29,9 @@
   for = "/img/*"
     [headers.values]
     Cache-Control = "public, max-age=86400"
+    # Cloudflare only: keep edge copies for 5 minutes, so a 404 for an image
+    # requested before its deploy finishes is not held for a day
+    Cloudflare-CDN-Cache-Control = "max-age=300"
 
 # Handle audio files with proper content types
 [[headers]]
