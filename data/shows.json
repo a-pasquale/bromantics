@@ -1,6 +1,30 @@
 {
   "shows": [
     {
+      "date": "2027-01-23",
+      "day": "23",
+      "month": "JAN",
+      "venue": "New City Brewery",
+      "location": "180 Pleasant St, Easthampton",
+      "time": "7:00 - 10:00 PM",
+      "support": "Join us on the dance floor!",
+      "mapQuery": "New+City+Brewery+180+Pleasant+St+Easthampton",
+      "ageRestriction": "All ages",
+      "poster": ""
+    },
+    {
+      "date": "2027-03-27",
+      "day": "27",
+      "month": "MAR",
+      "venue": "Bright Ideas Brewing",
+      "location": "109 Apremont Way, Westfield",
+      "time": "7:00 - 10:00 PM",
+      "support": "We're excited to play at this great brewery! Get your new wave fix!",
+      "mapQuery": "bright+ideas+brewing+109+Apremont+Way+Westfield",
+      "ageRestriction": "All ages",
+      "poster": ""
+    },
+    {
       "date": "2026-08-29",
       "day": "29",
       "month": "AUG",
@@ -42,11 +66,11 @@
       "month": "DEC",
       "venue": "Progression Brewing Company",
       "location": "9 Pearl St, Northampton",
-      "time": "6:30 - 9:30 PM",
+      "time": "7:00 - 9:30 PM",
       "support": "Join us at this great brewery in downtown Northampton.",
       "mapQuery": "Progression+Brewing+Company+9+Pearl+St+Northampton",
       "ageRestriction": "18+",
-      "poster": ""
+      "poster": "img/posters/bromantics-progression-12-12-2026.jpg"
     },
     {
       "date": "2026-10-24",

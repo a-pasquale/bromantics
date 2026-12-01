@@ -1,5 +1,5 @@
 // Version control for cache busting
-const VERSION = '1.5.4';
+const VERSION = '1.5.5';
 
 // Using 4 shows per page for optimal display balance
 
