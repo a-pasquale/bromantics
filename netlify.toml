@@ -46,6 +46,14 @@
     [headers.values]
     Content-Type = "audio/wav"
 
+# Missing images should 404 instead of falling through to index.html with a 200,
+# which Cloudflare would cache at the image URL
+[[redirects]]
+  from = "/img/*"
+  to = "/index.html"
+  status = 404
+  force = false
+
 # Redirect to index.html for SPA-like navigation (force=false ensures existing files are served directly)
 [[redirects]]
   from = "/*"
