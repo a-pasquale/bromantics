@@ -3,8 +3,8 @@ VERSION:2.0
 PRODID:-//The Bromantics//Show Calendar//EN
 BEGIN:VEVENT
 UID:2026-12-12-Progression-Brewing-Company@bromantics.band
-DTSTAMP:20261019T003153Z
-DTSTART:20261212T233000Z
+DTSTAMP:20261201T213406Z
+DTSTART:20261213T000000Z
 DTEND:20261213T023000Z
 SUMMARY:The Bromantics at Progression Brewing Company
 DESCRIPTION:Join us at this great brewery in downtown Northampton.

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Bromantics//Show Calendar//EN
+BEGIN:VEVENT
+UID:2027-03-27-Bright-Ideas-Brewing@bromantics.band
+DTSTAMP:20261201T213406Z
+DTSTART:20270327T230000Z
+DTEND:20270328T020000Z
+SUMMARY:The Bromantics at Bright Ideas Brewing
+DESCRIPTION:We're excited to play at this great brewery! Get your new wave fix!
+LOCATION:Bright Ideas Brewing\, 109 Apremont Way\, Westfield\, MA
+URL:https://bromantics.band
+END:VEVENT
+END:VCALENDAR
