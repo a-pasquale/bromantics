@@ -1478,21 +1478,47 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Mailing list form - now redirects to Mailchimp
+    // Mailing list form - submits to Brevo without leaving the page.
+    // Brevo emails a confirmation link; the address joins the list once it is clicked.
     const mailingListForm = document.getElementById('mailing-list-form');
-    
+
     if (mailingListForm) {
+        const message = document.getElementById('mailing-list-message');
+        const submitButton = document.getElementById('mailing-list-submit');
+        const showMessage = function(text) {
+            message.textContent = text;
+            message.hidden = false;
+        };
+
         mailingListForm.addEventListener('submit', function(e) {
-            // No need to prevent default, we want it to submit to Mailchimp
-            // Form will open in a new tab thanks to target="_blank" attribute
-            
-            // Optional: You could add tracking here if needed
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'signup', {
-                    'event_category': 'Mailing List',
-                    'event_label': 'Signup Form'
+            e.preventDefault();
+            submitButton.disabled = true;
+
+            fetch(mailingListForm.action + '?isAjax=1', {
+                method: 'POST',
+                body: new FormData(mailingListForm)
+            })
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    if (!data.success) {
+                        throw new Error('Brevo rejected the signup');
+                    }
+                    mailingListForm.reset();
+                    showMessage("Almost there! Check your email to confirm. If you don't see it, look in your junk folder.");
+
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'signup', {
+                            'event_category': 'Mailing List',
+                            'event_label': 'Signup Form'
+                        });
+                    }
+                })
+                .catch(function() {
+                    showMessage("Sorry, that didn't go through. Please try again.");
+                })
+                .finally(function() {
+                    submitButton.disabled = false;
                 });
-            }
         });
     }
 });
