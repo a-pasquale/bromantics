@@ -33,7 +33,7 @@
     
     <link rel="icon" type="image/png" href="favicon/favicon.png">
     <link rel="apple-touch-icon" href="favicon/favicon.png">
-    <link rel="stylesheet" href="css/styles.css?v=1.1.0">
+    <link rel="stylesheet" href="css/styles.css?v=1.1.1">
     <link rel="stylesheet" href="css/video-carousel.css?v=1.5.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -263,24 +263,20 @@
                     <div class="connect-box-content">
                         <h3>Join Our Mailing List</h3>
                         <p>Get updates from us!</p>
-                        <div id="mc_embed_signup">
-                            <form action="https://gmail.us9.list-manage.com/subscribe/post?u=ecc025f586f662da6b1f66f90&amp;id=75a3646165&amp;f_id=00ffd6e3f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
-                                <div id="mc_embed_signup_scroll">
-                                    <div class="mc-field-group">
-                                        <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required="" placeholder="Your email" value="">
-                                    </div>
-                                    <div id="mce-responses" class="clear foot">
-                                        <div class="response" id="mce-error-response" style="display: none;"></div>
-                                        <div class="response" id="mce-success-response" style="display: none;"></div>
-                                    </div>
-                                    <!-- Hidden field for bot protection - do not remove -->
-                                    <div style="position: absolute; left: -5000px;" aria-hidden="true">
-                                        <input type="text" name="b_ecc025f586f662da6b1f66f90_75a3646165" tabindex="-1" value="">
-                                    </div>
-                                    <div class="clear foot">
-                                        <input type="submit" name="subscribe" id="mc-embedded-subscribe" class="connect-btn" value="Subscribe">
-                                    </div>
+                        <div id="mailing-list-signup">
+                            <form action="https://0a9e6657.sibforms.com/serve/MUIFAOLNPkSWaxm5cnVGcm9DR9N3KO50jbCjWaJ89FkUFq6IJJagaaazcru1-NwzszkNA-AO6T81M8iTD-tkJAn1FFuApDwxKUIVmI4AGRRiv_yMRlBvYr963jTojb5Zgz_iy7w9qEMxf0DH5hyyXyteUJs5pCWq4eyPNXNS4XaTUtPf0dTUWPgl-Kjee1ch1aJ3cTHCeLndfy07" method="post" id="mailing-list-form">
+                                <div>
+                                    <input type="email" name="EMAIL" id="mailing-list-email" required placeholder="Your email" autocomplete="email" aria-label="Email address">
                                 </div>
+                                <!-- Hidden field for Brevo bot protection - do not remove -->
+                                <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                                    <input type="text" name="email_address_check" tabindex="-1" value="" autocomplete="off">
+                                </div>
+                                <input type="hidden" name="locale" value="en">
+                                <div>
+                                    <input type="submit" id="mailing-list-submit" class="connect-btn" value="Subscribe">
+                                </div>
+                                <p id="mailing-list-message" role="status" hidden></p>
                             </form>
                         </div>
                     </div>
@@ -322,7 +318,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=1.6.5"></script>
+    <script src="js/main.js?v=1.6.6"></script>
     <script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>
     <script>
         // Version: 2.0
