@@ -1478,8 +1478,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Mailing list form - submits to Brevo without leaving the page.
-    // Brevo emails a confirmation link; the address joins the list once it is clicked.
+    // Mailing list form - adds the address to Brevo without leaving the page.
+    // The Brevo address lives here, not in the HTML, so form scrapers do not find it.
+    const mailingListEndpoint = 'https://0a9e6657.sibforms.com/serve/MUIFAOLNPkSWaxm5cnVGcm9DR9N3KO50jbCjWaJ89FkUFq6IJJagaaazcru1-NwzszkNA-AO6T81M8iTD-tkJAn1FFuApDwxKUIVmI4AGRRiv_yMRlBvYr963jTojb5Zgz_iy7w9qEMxf0DH5hyyXyteUJs5pCWq4eyPNXNS4XaTUtPf0dTUWPgl-Kjee1ch1aJ3cTHCeLndfy07';
+    // Nobody reaches the footer and types an address this fast; bots do.
+    const mailingListMinDelayMs = 3000;
+    const pageReadyAt = Date.now();
     const mailingListForm = document.getElementById('mailing-list-form');
 
     if (mailingListForm) {
@@ -1492,11 +1496,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
         mailingListForm.addEventListener('submit', function(e) {
             e.preventDefault();
+
+            // Tell bots it worked without sending anything to Brevo
+            const formData = new FormData(mailingListForm);
+            if (formData.get('email_address_check') || Date.now() - pageReadyAt < mailingListMinDelayMs) {
+                mailingListForm.reset();
+                showMessage("Thanks, you're on the list!");
+                return;
+            }
+
             submitButton.disabled = true;
 
-            fetch(mailingListForm.action + '?isAjax=1', {
+            fetch(mailingListEndpoint + '?isAjax=1', {
                 method: 'POST',
-                body: new FormData(mailingListForm)
+                body: formData
             })
                 .then(function(response) { return response.json(); })
                 .then(function(data) {
@@ -1504,7 +1517,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         throw new Error('Brevo rejected the signup');
                     }
                     mailingListForm.reset();
-                    showMessage("Almost there! Check your email to confirm. If you don't see it, look in your junk folder.");
+                    showMessage("Thanks, you're on the list!");
 
                     if (typeof gtag !== 'undefined') {
                         gtag('event', 'signup', {
